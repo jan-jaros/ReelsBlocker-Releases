@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ReelsBlocker: bezplatná offline aplikace pro Android, která zastaví nekonečné scrollování Reels.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ReelsBlocker</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--text:#16201d;--muted:#55635e;--accent:#0b6b57;--on:#fff;--warn:#a8470b;--line:#dce4e0}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1513;--card:#1a2220;--text:#e6edea;--muted:#9daea8;--accent:#6fd6bc;--on:#00382c;--warn:#ffb68a;--line:#2b3633}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main,footer{max-width:60rem;margin:auto;padding:0 1.25rem}
+h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:.3em 0}
+h2{font-size:1.6rem;letter-spacing:-.01em;margin:3.5rem 0 1rem;text-wrap:balance}
+h3{margin:1.6rem 0 .3rem}
+p,li{max-width:66ch}
+a{color:var(--accent)}
+code{overflow-wrap:anywhere;font-size:.9em}
+.hero{display:grid;gap:2rem;align-items:center;padding:3rem 0 1rem}
+.hero img.shot{justify-self:center}
+.logo{width:72px;height:72px;border-radius:18px;display:block}
+.lead{font-size:1.2rem;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--on);font-weight:600;text-decoration:none;padding:.9rem 1.8rem;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.meta{color:var(--muted);font-size:.95rem}
+.shots{display:flex;gap:1rem;overflow-x:auto;padding-bottom:1rem}
+.shot{width:230px;height:auto;border-radius:22px;border:1px solid var(--line);flex:none}
+.note{background:var(--card);border-radius:20px;padding:1.2rem 1.4rem}
+.note strong:first-child{color:var(--warn)}
+.two{display:grid;gap:0 2.5rem}
+table{border-collapse:collapse;width:100%;max-width:40rem}
+th,td{text-align:left;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+footer{margin-top:4rem;padding-bottom:3rem;color:var(--muted);font-size:.95rem}
+@media(min-width:46rem){.hero{grid-template-columns:1.4fr 1fr}.two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div>
+    <img class="logo" src="logo.svg" alt="Logo ReelsBlocker" width="72" height="72">
+    <h1>ReelsBlocker</h1>
+    <p class="lead">Instagram ti zůstane. Nekonečné scrollování Reels ne.</p>
+    <p><a class="btn" href="https://github.com/jan-jaros/ReelsBlocker-Releases/releases/latest/download/ReelsBlocker.apk">Stáhnout APK zdarma</a></p>
+    <p class="meta">1.0.0-beta.1 (beta verze), 2. 12. 2026, 154 kB, Android 12 a novější</p>
+  </div>
+  <img class="shot" src="img/dashboard.png" alt="Hlavní obrazovka aplikace se stavem ochrany a počtem zablokovaných pokusů" width="230" height="511">
+</section>
+
+<p class="note"><strong>Beta:</strong> funkce jsou ověřené v emulátoru Androidu 16 se simulátorem obrazovek Instagramu. Detekce závisí na vnitřních názvech prvků Instagramu a po jeho aktualizaci může přestat fungovat.</p>
+
+<h2>Co aplikace dělá</h2>
+<div class="two">
+<div><h3>Zablokuje</h3><ul>
+<li>záložku Reels</li><li>přechod na další nebo předchozí Reel</li><li>Reels otevřené z Explore</li>
+<li>volitelně Reels z hlavní stránky, Stories a scrollování Explore</li></ul></div>
+<div><h3>Nechá být</h3><ul>
+<li>zprávy a konkrétní Reel, který ti někdo poslal</li><li>lajky, komentáře a sdílení</li>
+<li>Stories, příspěvky, profily a vyhledávání</li><li>všechny ostatní aplikace</li></ul></div>
+</div>
+<p>Samotnému gestu Android zabránit neumožňuje bez zachytávání všech dotyků. Aplikace proto přechod na jiné video rozpozná a vrátí tě zpět.</p>
+
+<h2>Jak vypadá</h2>
+<div class="shots" tabindex="0" aria-label="Snímky aplikace">
+  <img class="shot" src="img/rules.png" alt="Přepínače jednotlivých pravidel blokování" width="230" height="511" loading="lazy">
+  <img class="shot" src="img/hardcore.png" alt="Nastavení délky časového zámku" width="230" height="511" loading="lazy">
+  <img class="shot" src="img/dark.png" alt="Aplikace v tmavém režimu" width="230" height="511" loading="lazy">
+</div>
+
+<h2>Strict Mode a Hardcore Mode</h2>
+<p><strong>Strict Mode</strong> uzamkne nastavení v aplikaci na 1 minutu až 365 dní. Zámek jde jen prodloužit a přežije restart telefonu. Při aktivaci vznikne nouzový kód, který předáš důvěryhodné osobě.</p>
+<p><strong>Hardcore Mode</strong> přidává systémovou ochranu přes roli Device Owner. Vyžaduje telefon bez účtů a nastavení z počítače. Je experimentální a <strong>není součástí tohoto APK</strong>.</p>
+
+<h2>Podporovaná zařízení</h2>
+<table>
+<tr><th>Android</th><th>Stav</th></tr>
+<tr><td>16</td><td>testováno v emulátoru</td></tr>
+<tr><td>12 až 15</td><td>podporováno, zatím netestováno</td></tr>
+<tr><td>17 a novější</td><td>netestováno; se zapnutou Rozšířenou ochranou systém službu podle dostupných zpráv zablokuje</td></tr>
+</table>
+<p>Pravidla detekce vycházejí z Instagramu 458.</p>
+
+<h2>Instalace</h2>
+<ol>
+<li>Stáhni <code>ReelsBlocker.apk</code> tlačítkem nahoře přímo v telefonu.</li>
+<li>Otevři stažený soubor. Systém se zeptá na povolení instalace z prohlížeče nebo správce souborů. Po instalaci ho zase vypni.</li>
+<li>Play Protect může upozornit na neznámého vývojáře. Před instalací si můžeš ověřit kontrolní součet níže.</li>
+<li>Otevři ReelsBlocker a pokračuj povolením přístupnosti.</li>
+</ol>
+<p>Od 30. 9. 2026 Google zavádí ověřování vývojářů, zatím v Brazílii, Indonésii, Singapuru a Thajsku, a v roce 2027 ho chce rozšířit celosvětově. Potom může instalace vyžadovat jednorázové povolení neověřených aplikací s jednodenním čekáním. Podrobnosti uvádí <a href="https://developer.android.com/developer-verification">Google</a>.</p>
+
+<h2>Povolení služby přístupnosti</h2>
+<ol>
+<li>V aplikaci klepni na Otevřít nastavení přístupnosti.</li>
+<li>Vyber Stažené aplikace (nebo Nainstalované služby) a ReelsBlocker.</li>
+<li>Pokud je volba šedá, otevři Informace o aplikaci, v nabídce ⋮ zvol Povolit omezená nastavení a zkus to znovu.</li>
+<li>Zapni službu a potvrď upozornění systému.</li>
+<li>Na telefonech Xiaomi zapni aplikaci automatické spouštění a v úspoře baterie zvol Bez omezení.</li>
+</ol>
+
+<h2>Bezpečnost a soukromí</h2>
+<ul>
+<li>APK nemá žádné oprávnění, ani přístup k internetu. Neobsahuje reklamy, analytiku ani hlášení pádů.</li>
+<li>Služba přijímá události jen z Instagramu a hledá technické názvy prvků. Texty zpráv nečte.</li>
+<li>V telefonu ukládá jen nastavení, stav zámku a počty zablokování.</li>
+<li>Oprávnění přístupnosti je přesto silné: Android technicky dovoluje takové službě číst obsah aktivního okna. Omezení na Instagram zajišťuje konfigurace a kód aplikace, ne oddělený systémový prostor.</li>
+<li>Některé bankovní aplikace mohou na zapnutou službu přístupnosti upozornit nebo odmítnout spuštění.</li>
+</ul>
+<p>SHA-256 souboru: <code>50e08e445879fdf9904dfad2e8a87adc82e52b5a9ff738ad4b2c84c3cec87573</code></p>
+<p>SHA-256 podpisového certifikátu: <code>73181148396a7f652b64678ab3294aba24cc1b06a12ef652becbe6c0d474fc84</code></p>
+
+<h2>Známá omezení</h2>
+<ul>
+<li>Další video se může na okamžik ukázat, než tě aplikace vrátí.</li>
+<li>Aktualizace Instagramu může detekci rozbít. Při nejistotě aplikace raději nezasáhne.</li>
+<li>Když Instagram nezobrazuje vlastní šipku zpět, použije se systémové Zpět. Pokud ve stejné chvíli přepneš aplikaci, může ho dostat ona.</li>
+<li>Strict Mode jde obejít odinstalací, smazáním dat nebo vypnutím přístupnosti. Nezabrání ani použití Instagramu v prohlížeči.</li>
+</ul>
+
+<h2>Aktualizace</h2>
+<p>Aplikace se sama neaktualizuje. Novou verzi stáhni stejným tlačítkem a nainstaluj přes starou, nastavení i aktivní zámek zůstanou.</p>
+<h3>1.0.0-beta.1</h3>
+<p>Blokov&#225;n&#237; z&#225;ložky Reels, scrollov&#225;n&#237; na jin&#253; Reel a Reels z Explore.</p>
+<p>Povolen&#253; konkr&#233;tn&#237; Reel ze soukrom&#233; nebo skupinov&#233; konverzace.</p>
+<p>Voliteln&#233; blokov&#225;n&#237; Reels z hlavn&#237; str&#225;nky, Stories a scrollov&#225;n&#237; Explore (experiment&#225;ln&#237;).</p>
+<p>Př&#237;sn&#253; režim s PINem a prodlevou.</p>
+<p>Časov&#253; z&#225;mek Strict Mode od 1 minuty do 365 dn&#237; s nouzov&#253;m k&#243;dem pro důvěryhodnou osobu.</p>
+<p>Anonymn&#237; statistiky za den, 7 a 30 dn&#237;.</p>
+<p>Plně offline, bez jedin&#233;ho opr&#225;vněn&#237;.</p>
+<p>Ověřeno v emul&#225;toru Androidu 16 se simul&#225;torem, zat&#237;m ne se skutečn&#253;m Instagramem.</p>
+
+<h2>Vypnutí a odinstalace</h2>
+<ol>
+<li>Vypni hlavní přepínač v aplikaci. Při aktivním zámku počkej na konec nebo použij nouzový kód.</li>
+<li>V systémovém nastavení přístupnosti službu ReelsBlocker vypni. To jde vždy, i při zámku.</li>
+<li>Odinstaluj aplikaci běžným způsobem. Všechna její data se tím smažou.</li>
+</ol>
+</main>
+<footer>
+<p>ReelsBlocker je soukromý nezávislý projekt. Není spojený se společností Meta ani s Instagramem a nijak neupravuje jejich aplikaci. Instagram je ochranná známka společnosti Meta.</p>
+<p><a href="https://github.com/jan-jaros/ReelsBlocker-Releases/releases">Všechny verze</a></p>
+</footer>
+</body>
+</html>
